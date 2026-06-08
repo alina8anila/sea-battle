@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Морський бій</title>
+  <link href="https://cdn.webdatarocks.com/latest/webdatarocks.css" rel="stylesheet" />
+  <script src="https://cdn.webdatarocks.com/latest/webdatarocks.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Морський бій</h1>
+
+    <div class="game-info">
+      <p class="status" id="status">Чекаємо суперника…</p>
+      <p class="turn" id="turn"></p>
+      <button id="btn-new-game">Нова гра</button>
+    </div>
+
+    <div class="boards">
+      <div class="board-wrapper">
+        <h2>Моя дошка</h2>
+        <div id="my-board" class="pivot-container"></div>
+      </div>
+      <div class="board-wrapper">
+        <h2>Дошка суперника</h2>
+        <div id="enemy-board" class="pivot-container"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+  <script src="socket.js"></script>
+</body>
+</html>

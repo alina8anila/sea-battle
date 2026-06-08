@@ -1,0 +1,123 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(135deg, #223e69 0%, #0f1f3d 100%);
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 20px;
+  text-align: center;
+}
+
+h1 {
+  font-size: 2rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  color: #f0f4ff;
+  text-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+}
+
+.game-info {
+  margin-bottom: 24px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.game-info p {
+  font-size: 1.1rem;
+  margin-bottom: 6px;
+}
+
+.game-info .status {
+  font-weight: 600;
+  color: #94b8ff;
+}
+
+.game-info .turn {
+  color: #b0c4e8;
+  min-height: 1.5em;
+}
+
+#btn-new-game {
+  margin-top: 12px;
+  padding: 10px 32px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #f0f4ff;
+  background: linear-gradient(135deg, #1d4ed8, #2563eb);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+#btn-new-game:hover {
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+}
+
+#btn-new-game:active {
+  transform: scale(0.97);
+}
+
+.boards {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+
+.board-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 12px;
+  padding: 16px 16px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+
+.board-wrapper h2 {
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin-bottom: 10px;
+  color: #c8d8ff;
+  letter-spacing: 1px;
+}
+
+.pivot-container {
+  width: 580px;
+  height: 580px;
+  background: #0a1628;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+}
+
+.pivot-container .wdr-toolbar {
+  display: none !important;
+}
+
+@media (max-height: 700px) and (min-width: 768px)  {
+  .pivot-container {
+    width: 360px;
+    height: 360px;
+  }
+  .board-wrapper {
+    padding: 10px;
+  }
+}
