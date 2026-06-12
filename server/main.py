@@ -182,10 +182,7 @@ async def websocket_endpoint(ws: WebSocket):
                     other_ws = room.player2 if ws is room.player1 else room.player1
                     await send_json(other_ws, incoming_msg)
 
-                if result == "win":
-                    if room.player1: await send_json(room.player1, {"type": "game_over", "winner": player_num})
-                    if room.player2: await send_json(room.player2, {"type": "game_over", "winner": player_num})
-                    room.status = "finished"
+                if result == "win": room.status = "finished"
                 if result == "miss": room.turn = 2 if room.turn == 1 else 1
 
     except WebSocketDisconnect:
@@ -193,7 +190,7 @@ async def websocket_endpoint(ws: WebSocket):
             other_ws = room.player2 if ws is room.player1 else room.player1
             if other_ws:
                 try:
-                    await send_json(other_ws, {"type": "game_over", "winner": 0, "reason": "disconnect"})
+                    await send_json(other_ws, {"type": "lost_connect"})
                 except Exception:
                     pass
             if room.id in rooms:

@@ -24,8 +24,8 @@ function connect(){
             case "incoming_shot":
                 onIncomingShot(msg.cell, msg.result, msg.ship || []);
                 break;
-            case "game_over":
-                onGameOver(msg.winner, msg.reason || "");
+            case "lost_connect":
+                onLostConnect();
                 break;
             case "error":
                 console.warn("Server error:", msg.message);
@@ -33,9 +33,7 @@ function connect(){
         }
     };
 
-    socket.onclose = () => {
-        console.log("WebSocket disconnected");
-    };
+    socket.onclose = () => console.log("WebSocket disconnected");
 }
 
 function sendReady(board) {
