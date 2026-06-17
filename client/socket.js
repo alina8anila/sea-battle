@@ -1,7 +1,7 @@
 let socket = null;
 
 function connect(){
-    socket = new WebSocket("ws://localhost:8000/ws");
+    socket = new WebSocket(`ws${location.protocol === "https:" ? "s" : ""}://${location.host}/ws`);
 
     socket.onopen = () => console.log("WebSocket connected");
 

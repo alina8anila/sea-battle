@@ -1,8 +1,10 @@
 import json
+import os
 import random
 from typing import Optional
 
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
+from fastapi.staticfiles import StaticFiles
 
 app = FastAPI()
 
@@ -194,3 +196,7 @@ async def websocket_endpoint(ws: WebSocket):
                     pass
             if room.id in rooms:
                 del rooms[room.id]
+
+
+client_dir = os.path.join(os.path.dirname(__file__), "..", "client")
+app.mount("/", StaticFiles(directory=client_dir, html=True), name="static")
