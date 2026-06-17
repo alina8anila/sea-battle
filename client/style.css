@@ -40,7 +40,7 @@ h1 {
 
 .game-info .status {
   font-weight: 600;
-  color: #94b8ff;
+  color: #d0bdef;
 }
 
 .game-info .turn {
@@ -48,7 +48,7 @@ h1 {
   min-height: 1.5em;
 }
 
-#btn-new-game {
+.game-info button {
   margin-top: 12px;
   padding: 10px 32px;
   font-size: 1rem;
@@ -61,11 +61,11 @@ h1 {
   transition: background 0.2s, transform 0.1s;
 }
 
-#btn-new-game:hover {
+.game-info button:hover {
   background: linear-gradient(135deg, #2563eb, #3b82f6);
 }
 
-#btn-new-game:active {
+.game-info button:active {
   transform: scale(0.97);
 }
 

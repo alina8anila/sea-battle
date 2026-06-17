@@ -125,8 +125,7 @@ async def websocket_endpoint(ws: WebSocket):
         player_num = 1
 
     try:
-        if player_num == 1:
-            await send_json(ws, {"type": "waiting"})
+        if player_num == 1: await send_json(ws, {"type": "waiting"})
         else:
             room.turn = random.choice([1, 2])
             await send_json(ws, {"type": "matched"})

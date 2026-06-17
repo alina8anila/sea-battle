@@ -170,26 +170,32 @@ function createPivot(containerId, data) {
 }
 
 function onWaiting() {
-    statusEl.textContent = "Чекаємо суперника…";
+    statusEl.textContent = "Waiting for the opponent…";
     turnEl.textContent = "";
 }
 
-function onMatched() {
-    statusEl.textContent = "Суперник знайдений! Готуємо дошку…";
+function generateField() {
     myBoard = generateRandomBoard();
     myFlatData = boardToFlat(myBoard);
-    enemyFlatData = makeEmptyFlat();
     window.myPivot = createPivot('my-board', myFlatData);
+}
+
+function onMatched() {
+    statusEl.textContent = "Opponent found! Choose a field";
+    enemyFlatData = makeEmptyFlat();
     window.enemyPivot = createPivot('enemy-board', enemyFlatData);
-    
-    sendReady(myBoard);
+    generateField();
+    document.getElementById('btn-regenerate').style.display = '';
+    document.getElementById('btn-ready').style.display = '';
 }
 
 function onStart(your_turn) {
     gameActive = true;
-    statusEl.textContent = "Гра почалась!";
+    document.getElementById('btn-regenerate').style.display = 'none';
+    document.getElementById('btn-ready').style.display = 'none';
+    statusEl.textContent = "The game has begun!";
     myTurn=your_turn;
-    turnEl.textContent = myTurn ? "Ваш хід" : "Хід суперника";
+    turnEl.textContent = myTurn ? "Your turn" : "Opponent's move";
 }
 
 function onShotResult(cell, result, ship) {
@@ -201,12 +207,12 @@ function onShotResult(cell, result, ship) {
     if (result === "miss") {
         enemyFlatData[idx].value = 2;
         myTurn = false;
-        turnEl.textContent = "Хід суперника";
+        turnEl.textContent = "Opponent's move";
     } else if (result === "hit") enemyFlatData[idx].value = 3;
     else if (result === "sunk") markSunkOnFlat(enemyFlatData, ship);
     else if (result === "win") {
         markSunkOnFlat(enemyFlatData, ship);
-        statusEl.textContent = "Ви перемогли! 🎉";
+        statusEl.textContent = "You won! 🎉";
         turnEl.textContent = "";
         gameActive = false;
     }
@@ -222,12 +228,12 @@ function onIncomingShot(cell, result, ship) {
     if (result === "miss") {
         myFlatData[idx].value = 2;
         myTurn = true;
-        turnEl.textContent = "Ваш хід";
+        turnEl.textContent = "Your turn";
     } else if (result === "hit") myFlatData[idx].value = 3;
     else if (result === "sunk") markSunkOnFlat(myFlatData, ship);
     else if (result === "win") {
         markSunkOnFlat(myFlatData, ship);
-        statusEl.textContent = "Ви програли!";
+        statusEl.textContent = "You lose!";
         turnEl.textContent = "";
         gameActive = false;
     }
@@ -236,10 +242,18 @@ function onIncomingShot(cell, result, ship) {
 
 function onLostConnect(){
     gameActive = false;
-    statusEl.textContent = "Суперник відключився";
+    statusEl.textContent = "Opponent disconnected";
     turnEl.textContent = "";
 }
 
 document.getElementById('btn-new-game').addEventListener('click', () => {
     location.reload();
+});
+
+document.getElementById('btn-regenerate').addEventListener('click', generateField);
+
+document.getElementById('btn-ready').addEventListener('click', () => {
+    document.getElementById('btn-regenerate').style.display = 'none';
+    document.getElementById('btn-ready').style.display = 'none';
+    sendReady(myBoard);
 });
